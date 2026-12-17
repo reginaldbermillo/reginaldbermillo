@@ -1,0 +1,30 @@
+
+name: Daily Profile Update
+
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git
+        run: |
+          git config user.name "reginaldbermillo"
+          git config user.email "reginaldjosefbermillo@gmail.com"
+
+      - name: Update README
+        run: |
+          echo "<!-- Profile update: $(date -u +%Y%m%d%H%M%S)-$RANDOM -->" >> README.md
+          git add README.md
+          git commit -m "chore: profile README maintenance"
+          git push
