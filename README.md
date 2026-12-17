@@ -52,3 +52,4 @@ Portfolio Website - [reginaldbermillo.vercel.app](https://reginaldbermillo.verce
 [codepen]: https://codepen.io/reginaldjosefbermillo
 [facebook]: https://www.facebook.com/reginald.bermillo/
 [youtube]: https://www.youtube.com/channel/UCYm2pNY4q0hpC-WCMZk2hAQ
+<!-- Profile update: 20261217024601-20767 -->
