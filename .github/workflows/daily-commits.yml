@@ -29,13 +29,17 @@ jobs:
           git config user.name "reginaldbermillo"
           git config user.email "reginaldjosefbermillo@gmail.com"
 
+      - name: Synchronize with GitHub
+        run: |
+          git fetch origin main
+          git rebase origin/main
+
       - name: Update README
         run: |
-          git pull --rebase origin main
-
           echo "<!-- Profile update: $(date -u +%Y%m%d%H%M%S)-$RANDOM -->" >> README.md
-
           git add README.md
           git commit -m "chore: daily profile update"
 
+      - name: Push changes
+        run: |
           git push origin HEAD:main
