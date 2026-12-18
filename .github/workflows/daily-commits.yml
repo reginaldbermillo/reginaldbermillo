@@ -3,11 +3,15 @@ name: Daily Profile Update
 
 on:
   schedule:
-    - cron: '37 2 * * *'
+    - cron: '0 2 * * *' # Every day at 10:00 AM Philippine time
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-profile-update
+  cancel-in-progress: false
 
 jobs:
   update-readme:
@@ -16,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - name: Configure Git
         run: |
@@ -26,5 +32,5 @@ jobs:
         run: |
           echo "<!-- Profile update: $(date -u +%Y%m%d%H%M%S)-$RANDOM -->" >> README.md
           git add README.md
-          git commit -m "chore: profile README maintenance"
+          git commit -m "chore: daily profile update" || exit 0
           git push
