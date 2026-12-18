@@ -3,7 +3,7 @@ name: Daily Profile Update
 
 on:
   schedule:
-    - cron: '0 2 * * *' # Every day at 10:00 AM Philippine time
+    - cron: '0 2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
-          persist-credentials: true
+          ref: main
+          fetch-depth: 0
 
       - name: Configure Git
         run: |
@@ -30,8 +31,11 @@ jobs:
 
       - name: Update README
         run: |
+          git pull --rebase origin main
+
           echo "<!-- Profile update: $(date -u +%Y%m%d%H%M%S)-$RANDOM -->" >> README.md
+
           git add README.md
           git commit -m "chore: daily profile update"
-          git pull --rebase origin main
+
           git push origin HEAD:main
