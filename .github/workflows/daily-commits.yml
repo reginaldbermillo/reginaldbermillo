@@ -1,5 +1,5 @@
 
-name: Daily Profile Update
+name: Random Daily Profile Update
 
 on:
   schedule:
@@ -34,11 +34,27 @@ jobs:
           git fetch origin main
           git rebase origin/main
 
-      - name: Update README
+      - name: Generate Random Commit Count
+        id: random
         run: |
-          echo "<!-- Profile update: $(date -u +%Y%m%d%H%M%S)-$RANDOM -->" >> README.md
-          git add README.md
-          git commit -m "chore: daily profile update"
+          COUNT=$((RANDOM % 3 + 1))
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "Today's random commit count: $COUNT"
+
+      - name: Create Random Commits
+        run: |
+          COUNT=${{ steps.random.outputs.count }}
+
+          for i in $(seq 1 "$COUNT"); do
+            echo "<!-- Profile update: $(date -u +%Y%m%d%H%M%S)-$RANDOM -->" >> README.md
+
+            git add README.md
+
+            git commit -m "chore: profile update $i/$COUNT"
+
+            # Small random delay between commits
+            sleep $((RANDOM % 10 + 1))
+          done
 
       - name: Push changes
         run: |
